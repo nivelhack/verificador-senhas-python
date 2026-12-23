@@ -1,1 +1,49 @@
 # verificador-senhas-python
+
+import string
+
+
+def avaliar_senha(senha: str) -> dict:
+    tem_tamanho = len(senha) >= 12
+    tem_minuscula = any(c.islower() for c in senha)
+    tem_maiuscula = any(c.isupper() for c in senha)
+    tem_numero = any(c.isdigit() for c in senha)
+    tem_simbolo = any(c in string.punctuation for c in senha)
+
+    criterios_atendidos = sum([
+        tem_tamanho,
+        tem_minuscula,
+        tem_maiuscula,
+        tem_numero,
+        tem_simbolo,
+    ])
+
+    if criterios_atendidos <= 2:
+        classificacao = "Fraca"
+    elif criterios_atendidos <= 4:
+        classificacao = "Moderada"
+    else:
+        classificacao = "Forte"
+
+    return {
+        "tamanho_minimo_12": tem_tamanho,
+        "minuscula": tem_minuscula,
+        "maiuscula": tem_maiuscula,
+        "numero": tem_numero,
+        "simbolo": tem_simbolo,
+        "pontuacao": f"{criterios_atendidos}/5",
+        "classificacao": classificacao,
+    }
+
+
+if __name__ == "__main__":
+    senha_teste = input("Digite uma senha de teste para avaliar: ")
+    resultado = avaliar_senha(senha_teste)
+
+    print(f"\nClassificação: {resultado['classificacao']} ({resultado['pontuacao']})")
+    print("Critérios:")
+    print(f"- Pelo menos 12 caracteres: {'Sim' if resultado['tamanho_minimo_12'] else 'Não'}")
+    print(f"- Letra minúscula: {'Sim' if resultado['minuscula'] else 'Não'}")
+    print(f"- Letra maiúscula: {'Sim' if resultado['maiuscula'] else 'Não'}")
+    print(f"- Número: {'Sim' if resultado['numero'] else 'Não'}")
+    print(f"- Símbolo: {'Sim' if resultado['simbolo'] else 'Não'}")
