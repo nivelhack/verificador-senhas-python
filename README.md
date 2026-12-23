@@ -1,4 +1,4 @@
-# verificador-senhas-python
+
 
 # Verificador de Força de Senhas em Python
 
