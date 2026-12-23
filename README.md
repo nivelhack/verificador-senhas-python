@@ -1,5 +1,18 @@
 # verificador-senhas-python
 
+# Verificador de Força de Senhas em Python
+
+Script em linha de comando (CLI) para avaliar critérios básicos de complexidade e comprimento de senhas em ambientes de teste.
+
+## 📌 Objetivo
+Verificar rapidamente se uma senha de teste atende a critérios mínimos (tamanho, letras maiúsculas/minúsculas, números e símbolos) e classificar o resultado.
+
+## ▶️ Como executar
+Certifique-se de ter o Python 3 instalado e execute no terminal:
+
+```bash
+python verificador.py
+
 import string
 
 
